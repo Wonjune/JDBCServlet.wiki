@@ -5,5 +5,6 @@
 resp.addHeader("Refresh", "1:url=list");
 `
     * html meta 태그로 설정
-      `<meta http-equiv='Refresh' content='1; url=list'>`
+      ```<meta http-equiv='Refresh' content='1; url=list'>```
+
 ###2. 리다이렉트 : 화면을 출력하지 않고 바로 다른 화면으로 이동
