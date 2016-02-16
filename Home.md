@@ -1,1 +1,1 @@
-Welcome to the JDBCServlet wiki!
+JDBC와 Servlet 을 이용한 웹프로그램 구현
