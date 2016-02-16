@@ -4,6 +4,7 @@
 ```
 resp.addHeader("Refresh", "1:url=list")
 ```
+
     * html meta 태그로 설정
 ```
 <meta http-equiv='Refresh' content='1; url=list'>
