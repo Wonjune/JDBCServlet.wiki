@@ -27,7 +27,16 @@
 </servlet>
 ```
   - Annotation 으로 설정
-    * 추후 설명
+    * 등록하거나 변경할 때마다 소스코드를 수정해야 하므로 별로 추천되지는 않음
+    * @WebServlet 어노테이션 내부에 설정 가능
+```
+@WebServlet(urlPatterns={"/member/update"},
+initParams={
+@WebInitParam(name="driver",value="com.mysql.jdbc.Driver"),
+@WebInitParam(name="url",value="jdbc:mysql://localhost/dbname"),
+@WebInitParam(name="username",value="dbId"),
+@WebInitParam(name="password",value="dbPwd")})
+```
 
 ###3. 사용방법
   - 초기화 매개변수가 정의된 Servlet 내에서 getInitParameter() 메서드를 이용하여 사용
