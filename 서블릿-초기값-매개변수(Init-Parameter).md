@@ -30,6 +30,9 @@
     * 등록하거나 변경할 때마다 소스코드를 수정해야 하므로 별로 추천되지는 않음
     * @WebServlet 어노테이션 내부에 설정 가능
 ```
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.annotation.WebInitParam;
+
 @WebServlet(urlPatterns={"/member/update"},
 initParams={
 @WebInitParam(name="driver",value="com.mysql.jdbc.Driver"),
