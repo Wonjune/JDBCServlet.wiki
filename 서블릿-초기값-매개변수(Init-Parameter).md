@@ -28,7 +28,7 @@
 </servlet>
 ```
 
-  - web.xml에 설정(ServletContext)
+  - web.xml 파일에 설정(ServletContext)
 ```
   <context-param>
   	<param-name>driver</param-name>
@@ -47,7 +47,7 @@
   	<param-value>study</param-value>
   </context-param>
 ```
-  - Annotation 으로 설정
+  - Annotation에 설정(Servlet)
     * 등록하거나 변경할 때마다 소스코드를 수정해야 하므로 별로 추천되지는 않음
     * @WebServlet 어노테이션 내부에 설정 가능
 ```
