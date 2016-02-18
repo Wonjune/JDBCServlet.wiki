@@ -63,11 +63,20 @@ initParams={
 ```
 
 ###3. 사용방법
-  - 초기화 매개변수가 정의된 Servlet 내에서 getInitParameter() 메서드를 이용하여 사용
+  - Servlet에 정의된 경우 : 초기화 매개변수가 정의된 Servlet 내에서 getInitParameter() 메서드를 이용
 ```
 Class.forName(this.getInitParameter("driver"));
 conn = DriverManager.getConnection(
   this.getInitParameter("url"),
   this.getInitParameter("username"),
   this.InitParameter("password"));
+```
+  - ServletContext에 정의된 경우 : ServletContext를 가져와서 getInitParameter() 메서드를 이용
+```
+ServletContext sc = this.getServletContext();
+Class.forName(sc.getInitParameter("driver"));
+conn = DriverManager.getConnection(
+  sc.getInitParameter("url"), 
+  sc.getInitParameter("username"), 
+  sc.getInitParameter("password"));
 ```
