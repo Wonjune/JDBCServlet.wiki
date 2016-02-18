@@ -4,8 +4,7 @@
   - 서블릿마다 따로 설정할 수도 있고 ServletContext에 설정하여 모든 서블릿이 공동으로 사용하도록 할 수도 있다.
 
 ###2. 설정방법
-  - web.xml 파일에 설정
-    * Servlet에 설정
+  - web.xml 파일에 설정(Servlet)
 ```
 <servlet>
   <servlet-name>MemberUpdateServlet</servlet-name>
@@ -28,7 +27,8 @@
   </init-param>
 </servlet>
 ```
-    * ServletContext에 설정
+
+  - web.xml에 설정(ServletContext)
 ```
   <context-param>
   	<param-name>driver</param-name>
