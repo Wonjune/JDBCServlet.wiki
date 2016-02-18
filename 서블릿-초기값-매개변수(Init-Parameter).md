@@ -1,9 +1,11 @@
 ###1. 초기값 매개변수
   - 서블릿을 생성하고 초기화 할때(init()메서드 호출) 서블릿 컨테이너가 전달하는 데이터
   - 보통 DB 연결정보 같은 정적인 데이터를 서블릿에 전달할 때 사용
+  - 서블릿마다 따로 설정할 수도 있고 ServletContext에 설정하여 모든 서블릿이 공동으로 사용하도록 할 수도 있다.
 
 ###2. 설정방법
   - web.xml 파일에 설정
+    * Servlet에 설정
 ```
 <servlet>
   <servlet-name>MemberUpdateServlet</servlet-name>
@@ -26,6 +28,25 @@
   </init-param>
 </servlet>
 ```
+    * ServletContext에 설정
+```
+  <context-param>
+  	<param-name>driver</param-name>
+  	<param-value>com.mysql.jdbc.Driver</param-value>
+  </context-param>
+  <context-param>
+  	<param-name>url</param-name>
+  	<param-value>jdbc:mysql://localhost/studydb</param-value>
+  </context-param>
+  <context-param>
+  	<param-name>username</param-name>
+  	<param-value>study</param-value>
+  </context-param>
+  <context-param>
+  	<param-name>password</param-name>
+  	<param-value>study</param-value>
+  </context-param>
+'''
   - Annotation 으로 설정
     * 등록하거나 변경할 때마다 소스코드를 수정해야 하므로 별로 추천되지는 않음
     * @WebServlet 어노테이션 내부에 설정 가능
