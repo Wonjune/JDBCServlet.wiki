@@ -16,10 +16,15 @@
     5. memberListServlet은 나머지 작업을 수행한 후 응답을 완료
 
 ###사용방법
-  - 포워딩 
+  - 포워딩(Servlet에서 사용하는 경우) 
 ```
 RequestDispatcher rd = request.getRequestDispatcher("/error.jsp");
 rd.forward(request, response);
+```
+
+  - 포워딩(JSP에서 사용하는 경우)
+```
+<jsp:forward page="/header.jsp"/>
 ```
 
   - 인클루딩(Servlet에서 사용하는 경우)
