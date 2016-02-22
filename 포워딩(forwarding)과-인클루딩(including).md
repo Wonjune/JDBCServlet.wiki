@@ -22,14 +22,13 @@ RequestDispatcher rd = request.getRequestDispatcher("/error.jsp");
 rd.forward(request, response);
 ```
 
-  - 인클루딩
-    * Servlet에서 사용하는 경우
+  - 인클루딩(Servlet에서 사용하는 경우)
 ```
 RequestDispatcher rd = request.getRequestDispatcher("/Header.jsp");
 rd.include(request, response);
 ``` 
 
-    * JSP에서 사용하는 경우
+  - 인클루딩(JSP에서 사용하는 경우)
 ```
 <jsp:include page="/header.jsp"/>
 ```
