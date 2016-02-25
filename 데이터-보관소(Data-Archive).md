@@ -5,6 +5,18 @@
     * ServletRequest 보관소 : 클라이언트의 요청이 들어올 때부터 응답을 할 때까지 유지, JSP 에서는 request 변수
     * JspContext 보관소 : JSP 페이지를 실행하는 동안만 유지, JSP 에서는 pageContext 변수
 
+### 선언방법
+  - ServletContext 
+```
+ServletContext sc = this.getServletContext();
+```
+  - HttpSession
+```
+HttpSession session = req.getSession();
+```
+  - request : doPost, doGet, services 메서드에 파라미터로 넘어옴
+  - JspContext : 추후 정의
+
 ### 사용방법
   - 데이터 생성
 ```
