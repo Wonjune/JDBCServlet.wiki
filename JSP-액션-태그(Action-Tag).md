@@ -6,6 +6,7 @@
 ### JSP Action Tag 종류 (JSP 2.2 기준)
   - <jsp:useBean>
     * 자바 인스턴스를 준비. 보관소(Archive)에서 자바 인스턴스(Java Bean)를 추출 또는 입력하기 위해 사용
+    * ex) <jsp:useBean id="members"
   - <jsp:setProperty>
     * 자바빈의 프로퍼티 값 설정. 인스턴스의 setter 메서드 호출하는 코드 생성
   - <jsp:getProperty>
