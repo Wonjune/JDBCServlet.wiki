@@ -3,7 +3,7 @@
   - View에서 개발자가 작성해야 하는 JAVA 코딩 부분을 디자이너가 어느정도 커버 가능하게 해주며 코딩 시간도 단축되고 가독성도 높여줌
 
 ###2. 표기법
-  - ${member.no} 또는 ${member["no"]}
+  - `${member.no}` 또는 `${member["no"]}`
   - member는 객체이름이고 no는 내부 프로퍼티명
   - 아래코드를 대체한 것
 ```
@@ -12,3 +12,39 @@ int value = obj.getNo();
 ```
   - findAttribute() 메서드는 보관소를 순차적으로 객체를 찾고 모두 없으면 null 을 리턴
     * 객체 찾는 순서 : JspContext -> ServletRequest -> HttpSession -> ServletContext
+
+###3. 검색범위를 지정하는 방법
+  - 각 보관소 명을 객체 앞에 붙여준다. 역시 못 찾을 경우 null을 리턴
+  - `${requestScope.member.no}`
+  - 자바코드로 나타내면...
+```
+Member obj = (Member)request.getAttribute("member");
+int value = obj.getNo();
+```
+  - 보관소 이름
+    * JspContext : pageScope
+    * ServletRequest : requestScope
+    * HttpSession : sessionScope
+    * ServletContext : applicationScope
+  - 또는 pageContext에서 꺼내는 방법도 있다.
+    * JspContext : `${pageContext.객체명}`
+    * ServletRequest : `${pageContext.request.객체명}`
+    * HttpSession : `${pageContext.session.객체명}`
+    * ServletContext : `${pageContext.servletContext.객체명}`
+
+###4. 기타 EL기본 객체
+  - param : 요청 매개변수 `${param.매개변수명}`
+  - paramValues : 요청 매개변수 배열 `${paramValues.매개변수명}`
+  - header : HTTP 헤더값 `${header.헤더명}`
+  - headerValues : HTTP 헤더값 배열 `${headerValues.매개변수명}`
+  - cookie : 쿠키값 `${cookie.쿠키명}`
+  - initParam : 컨텍스트에 정의된 초기화 매개변수 `${initParam.매개변수명}`
+
+###5. 리터럴 표현식
+  - EL 블록 내에 기본 객체 외에도 문자열, 정수, bool, null 등도 사용이 가능
+  - 표현식 예
+    * 문자열 : `${"test"}` 또는 `${'test'}` 입력시 `test` 출력
+    * 정수 : `${20}` 입력시 `20` 출력
+    * 부동소수점 : `${3.14}` 입력시 `3.14` 출력
+    * bool : `${true}` 입력시 `true` 출력
+    * null : `${null}` 입력시 빈문자열(" ") 출력
