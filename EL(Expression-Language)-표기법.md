@@ -78,4 +78,24 @@ ${member.email}
   - Resource Bundle에서 값 꺼내기
     * MyResourceBuncle.java
 ```
-import
+import java.util.ListResourceBundle;
+public class MyResourceBundle_ko_KR extends ListResourceBundle {
+  public Object[] getContents() {
+    return new Object[][] {
+      {"OK", "확인"),
+      {"Cancel", "취소"},
+      {"Reset", "재설정"},
+      {"Submit", "제출"}
+    };
+  }
+}
+```
+    * EL표현식
+```
+<% pageContext.setAttribute("myRB", ResourceBundle.getBundle("MyResourcBundle")); %>
+<%-- 리소스번들 객체 출력 --%>
+${myRB.OK}
+```
+  - 정수에 대한 연산자(+, - , *, /, %, div, mod 등), bool 에 대한 논리연산(&&, ||, !, and, or, not 등), 값을 비교하는 관계연산(==, >=, eq, ne, lt, gt등)도 EL 표현식 내에서 사용가능
+  - empty 연산자 : 변수 앞에 붙이면 null 인지 여부를 bool 로 리턴
+  - 조건 연산자 : A ? B : C 형태로 조건연산자 가능
