@@ -48,3 +48,34 @@ int value = obj.getNo();
     * 부동소수점 : `${3.14}` 입력시 `3.14` 출력
     * bool : `${true}` 입력시 `true` 출력
     * null : `${null}` 입력시 빈문자열(" ") 출력
+
+###6. 값 표현식
+  - 배열에서 값 꺼내기
+```
+<% pageContext.setAttribute("scores", new int[]{90,80,70,60}); %>
+<%-- 배열에서 두번째 값 출력 --%>
+$scores[2]}
+```
+  - List 객체에서 값 꺼내기
+```
+<%
+  Map<String, String> map = new HashMap<String, String>();
+  map.put("s01", "홍길동");
+  map.put("s02", "임꺽정");
+  map.put("s03", "일지매");
+%>
+<%-- 맵객체에서 "s02"의 value 출력 --%>
+${map.s02}
+```
+  - 객체에서 값 꺼내기
+```
+<%
+  pageContext.setAttribute("member", new Member().setNo(100).setName("홍길동").setEmail("test@test.com"));
+%>
+<%-- 객체에서 email value 출력 --%>
+${member.email}
+```
+  - Resource Bundle에서 값 꺼내기
+    * MyResourceBuncle.java
+```
+import
